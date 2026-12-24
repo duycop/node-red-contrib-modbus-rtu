@@ -1,0 +1,74 @@
+[
+    {
+        "id": "10c8cedc55ec906a",
+        "type": "inject",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 400,
+        "y": 440,
+        "wires": [
+            [
+                "df21e8a640d5c119"
+            ]
+        ]
+    },
+    {
+        "id": "3fd7afc76f962b1c",
+        "type": "debug",
+        "z": "2b535346fadd97c6",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "df21e8a640d5c119",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "FN3",
+        "slave_id": "4",
+        "fn": "3",
+        "addr": "5",
+        "count": "6",
+        "lamtron": "",
+        "x": 550,
+        "y": 440,
+        "wires": [
+            [
+                "3fd7afc76f962b1c"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "ed335ab6a7990851",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus-rtu": "1.1.30"
+        }
+    }
+]

@@ -1,0 +1,36 @@
+{
+  "name": "node-red-contrib-modbus-rtu",
+  "version": "1.1.33",
+  "private": false,
+  "description": "Node-RED function build content modbus_rtu - Code by DoDuyCop",
+  "author": "duycop",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duycop/node-red-contrib-modbus-rtu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/duycop/node-red-contrib-modbus-rtu/issues"
+  },
+  "keywords": [
+    "node-red",
+    "modbus",
+    "crc16",
+    "modbus_rtu"
+  ],
+  "files": [
+    "examples","modbus_rtu"
+  ],
+  "directories": {
+    "example": "examples"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "node-red": {
+    "version": ">=4.1.0",
+    "nodes": {
+      "modbus_rtu": "modbus_rtu/modbus_rtu.js"
+    }
+  }
+}

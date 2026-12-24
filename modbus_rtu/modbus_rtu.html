@@ -1,0 +1,203 @@
+<script type="text/javascript">
+    RED.nodes.registerType('modbus_rtu', {
+        category: 'function',
+        color: '#fff000',
+        defaults: {
+            ten     : { value: ""},
+            slave_id: { value: ""},
+            fn      : { value: "0" },
+            addr    : { value: "" },
+            count   : { value: "" },
+            lamtron : { value: "3" },
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'bridge.png',
+        label: function() {
+        	if(this.ten != ""){
+        		return this.ten;
+        	}
+		    if (this.fn == "-1") {
+		        return "DYNAMIC";
+		    } else if (this.fn == "-2") {
+		        return "CHECK CRC";
+		    }else if (this.fn == "-3") {
+		        return "FLOATs ABCD";
+		    }else if (this.fn == "-4") {
+		        return "FLOATs CDAB";
+		    }else if (this.fn == "0") {
+		        return "ADD CRC";
+		    } else {
+		        return `ModbusRTU fn=${this.fn}`;
+		    }
+		},
+        oneditprepare: function() {
+            // Hàm kiểm tra và ẩn hiện
+            function updateVisibility() {
+                var fnValue = $("#node-input-fn").val();
+                if (fnValue === "0") {//CRC
+                    $(".modbus-fields").hide();
+                    $(".modbus-dynamic").hide();
+                    $(".modbus-crc").show(); //show crc only
+                    $(".modbus-check-crc").hide();
+                    $(".modbus-float").hide();
+                } else if (fnValue == "-1") {
+                    $(".modbus-fields").hide();
+                    $(".modbus-dynamic").show(); //show dynamic only
+                    $(".modbus-crc").hide();
+                    $(".modbus-check-crc").hide();
+                    $(".modbus-float").hide();
+                } else if (fnValue == "-2") {
+                    $(".modbus-fields").hide();
+                    $(".modbus-dynamic").hide(); 
+                    $(".modbus-crc").hide();
+                    $(".modbus-check-crc").show(); //show check crc
+                    $(".modbus-float").hide();
+                } else if (fnValue == "-3" || fnValue == "-4") {
+                    $(".modbus-fields").hide();
+                    $(".modbus-dynamic").hide(); 
+                    $(".modbus-crc").hide();
+                    $(".modbus-check-crc").hide();
+                    $(".modbus-float").show();
+                }else {
+                    $(".modbus-fields").show(); //show gui input fields
+                    $(".modbus-dynamic").hide();
+                    $(".modbus-crc").hide();
+                    $(".modbus-check-crc").hide();
+                    $(".modbus-float").hide();
+                }
+            }
+
+            // Gọi ngay khi mở cửa sổ cấu hình
+            updateVisibility();
+
+            // Lắng nghe sự kiện thay đổi của select
+            $("#node-input-fn").on("change", function() {
+                updateVisibility();
+            });
+        }
+    });
+</script>
+<script type="text/html" data-template-name="modbus_rtu">
+	<div class="form-row">
+	<h3>modbus_rtu Build payload msg</h3><hr>
+	<div/>
+	<div class="form-row">
+	    <label for="node-input-ten"><i class="fa fa-tag"></i> Name</label>
+	    <input type="text" id="node-input-ten" value="" placeholder="Custom name">
+	</div>
+	<hr>
+	<div class="form-row">
+	    <label for="node-input-fn"><i class="fa fa-tag"></i> Function</label>
+	    <select id="node-input-fn" style="width:70%">
+	    	<option value=0>ADD 2 byte CRC ONLY</option>
+	    	<option value=-2>CHECK CRC == 0</option>
+	    	<option value=-1>DYNAMIC by msg.payload.fn</option>
+	    	<option value=-3>FLOATs ABCD</option>
+	    	<option value=-4>FLOATs CDAB</option>
+			<option value=1>01 Read Coils (0x)</option>
+			<option value=2>02 Read Discrete Inputs [1x]</option>
+			<option value=3 selected>03 Read Holding Registers (4x)</option>
+			<option value=4>04 Read Input Registers (3x)</option>
+			<option value=5>05 Write Single Coil</option>
+			<option value=6>06 Write Single Register</option>
+			<option value=15>15 Write Multiple Coils</option>
+			<option value=16>16 Write Multiple Registers</option>
+	    </select>
+	</div>
+	<div class="modbus-fields">
+		<div class="form-row">
+		    <label for="node-input-slave_id"><i class="fa fa-tag"></i> Slave id</label>
+		    <input type="text" id="node-input-slave_id" value="1" placeholder="id">
+		</div>
+
+		<div class="form-row">
+		    <label for="node-input-addr"><i class="fa fa-tag"></i> Address</label>
+		    <input type="text" value="0" id="node-input-addr" placeholder="Address begin">
+		</div>
+		
+		<div class="form-row">
+		    <label for="node-input-count"><i class="fa fa-tag"></i> Count</label>
+		    <input type="text" value="1" id="node-input-count" placeholder="Quantity">
+		</div>
+	</div>
+	<div class="modbus-float">
+		<label for="node-input-lamtron"><i class="fa fa-tag"></i> Decimal</label>
+		<input type="text" value="3" id="node-input-lamtron" placeholder="Number decimal make round after dot">
+	</div>
+	<hr>
+	<i class="fa fa-bomb"></i> Algorithm
+	<pre class="modbus-fields">//Modbus RTU: không phụ thuộc payload đầu vào
+const data = ModbusMsg(id, fn, addr, count);
+msg.payload = add_crc16(data, out_crc);
+msg.crc = out_crc</pre>
+	<pre class="modbus-crc">//CRC ONLY:
+//input (pre node): phụ thuộc vào payload của node trước ở dạng Buffer
+//output:
+const data = msg.payload;
+msg.payload = add_crc16(data);</pre>
+	<pre class="modbus-check-crc">//CHECK CRC:
+//input: phụ thuộc vào payload của node trước ở dạng Buffer
+//output: msg if CRC==0 else msg.crc=crc
+const data = msg.payload;
+const _payload = add_crc16(data, out_crc);
+msg.crc = out_crc
+if(out_crc==0)
+  return [msg, null]; /*output 1 when crc ok*/
+else
+  return [null, msg]; /*output 2 when crc error*/</pre>
+	<pre class="modbus-dynamic">//DYNAMIC:
+//input (pre node): phụ thuộc vào payload của node trước ở dạng json
+msg.payload = {id:2,fn:3,addr:4,count:5}
+//output:
+const id=msg.payload.id;
+const fn=msg.payload.fn;
+const addr=msg.payload.addr;
+const count=msg.payload.count;
+const data = ModbusMsg(id, fn, addr, count);
+msg.payload = add_crc16(data);</pre>
+<pre class="modbus-float">//FLOAT:
+//input (pre node): msg.payload is data with CRC OK
+//id fn data0 data1... dataN crc1 crc2
+//output: array floats value from byte data0,data1,...,dataN
+//1 float == 4 byte data = Math.round (float, number_decimal)
+</pre>
+	<hr>
+	Code by Do Duy Cop
+</script>
+
+<script type="text/html" data-help-name="modbus_rtu">
+    <p>modbus_rtu. Code by Do Duy Cop</p>
+
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>id<span class="property-type">int</span></dt>
+        <dd>required</dd>
+        
+        <dt>fn<span class="property-type">int</span></dt>
+        <dd>required</dd>
+        
+        <dt>addr<span class="property-type">int</span></dt>
+        <dd>required</dd>
+        
+        <dt>count<span class="property-type">int</span></dt>
+        <dd>required</dd>
+    </dl>
+
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">Buffer</span></dt>
+        <dd>Output</dd>
+    </dl>
+
+    <h3>Details</h3>
+    <dl class="message-properties">
+    <p>fn = 0 : <br>
+       msg.payload = msg.payload + 2 byte crc16<hr>
+       fn &gt; 0:<br>
+       id = 0 then get msg.payload.id<br>
+       addr = 0 then get msg.payload.addr<br>
+       count = 0 then get msg.payload.count
+    </p>
+    </dl>
+</script>

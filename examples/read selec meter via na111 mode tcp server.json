@@ -1,0 +1,132 @@
+[
+    {
+        "id": "51c08ea65917c4fd",
+        "type": "debug",
+        "z": "2b535346fadd97c6",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1240,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "ab3005336fa8aee4",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "",
+        "slave_id": "",
+        "fn": "-2",
+        "addr": "",
+        "count": "",
+        "x": 870,
+        "y": 300,
+        "wires": [
+            [
+                "f3fd5d4e4bd5959d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "3348c248275461c2",
+        "type": "inject",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 260,
+        "y": 300,
+        "wires": [
+            [
+                "948574ade489cc2f"
+            ]
+        ]
+    },
+    {
+        "id": "f3fd5d4e4bd5959d",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "",
+        "slave_id": "",
+        "fn": "-4",
+        "addr": "",
+        "count": "",
+        "lamtron": "3",
+        "x": 1060,
+        "y": 300,
+        "wires": [
+            [
+                "51c08ea65917c4fd"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "948574ade489cc2f",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "Read Selec",
+        "slave_id": "2",
+        "fn": "4",
+        "addr": "0",
+        "count": "64",
+        "lamtron": "",
+        "x": 430,
+        "y": 300,
+        "wires": [
+            [
+                "6c6c8163305070fa"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "6c6c8163305070fa",
+        "type": "tcp request",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "server": "ip_rs485_to_lan",
+        "port": "502",
+        "out": "time",
+        "ret": "buffer",
+        "splitc": "0",
+        "newline": "",
+        "trim": false,
+        "tls": "",
+        "x": 650,
+        "y": 300,
+        "wires": [
+            [
+                "ab3005336fa8aee4"
+            ]
+        ]
+    },
+    {
+        "id": "f1926ead1b3e17c8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus-rtu": "1.1.30"
+        }
+    }
+]

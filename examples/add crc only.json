@@ -1,0 +1,94 @@
+[
+    {
+        "id": "400fdf897cec0c1a",
+        "type": "inject",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 400,
+        "y": 360,
+        "wires": [
+            [
+                "328387c40d312d5b"
+            ]
+        ]
+    },
+    {
+        "id": "328387c40d312d5b",
+        "type": "function",
+        "z": "2b535346fadd97c6",
+        "name": "id+fn+data",
+        "func": "msg.payload = Buffer.from('010300040001', \"hex\")\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 360,
+        "wires": [
+            [
+                "5ef1bdd0f1cd29d7"
+            ]
+        ]
+    },
+    {
+        "id": "1a05ffb5c52334bf",
+        "type": "debug",
+        "z": "2b535346fadd97c6",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 960,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "5ef1bdd0f1cd29d7",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "",
+        "slave_id": "",
+        "fn": "0",
+        "addr": "",
+        "count": "",
+        "lamtron": "",
+        "x": 750,
+        "y": 360,
+        "wires": [
+            [
+                "1a05ffb5c52334bf"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "8523f40b0dabf7d2",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus-rtu": "1.1.30"
+        }
+    }
+]

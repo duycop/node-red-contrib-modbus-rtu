@@ -1,0 +1,181 @@
+[
+    {
+        "id": "51c08ea65917c4fd",
+        "type": "debug",
+        "z": "2b535346fadd97c6",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1340,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "ab3005336fa8aee4",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "",
+        "slave_id": "",
+        "fn": "-2",
+        "addr": "",
+        "count": "",
+        "x": 970,
+        "y": 280,
+        "wires": [
+            [
+                "f3fd5d4e4bd5959d"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "3348c248275461c2",
+        "type": "inject",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 340,
+        "y": 280,
+        "wires": [
+            [
+                "948574ade489cc2f"
+            ]
+        ]
+    },
+    {
+        "id": "f3fd5d4e4bd5959d",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "",
+        "slave_id": "",
+        "fn": "-4",
+        "addr": "",
+        "count": "",
+        "lamtron": "3",
+        "x": 1160,
+        "y": 280,
+        "wires": [
+            [
+                "51c08ea65917c4fd"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "948574ade489cc2f",
+        "type": "modbus_rtu",
+        "z": "2b535346fadd97c6",
+        "ten": "Read Selec",
+        "slave_id": "2",
+        "fn": "4",
+        "addr": "0",
+        "count": "64",
+        "lamtron": "",
+        "x": 490,
+        "y": 280,
+        "wires": [
+            [
+                "bd6ef6ea5144e037"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "bd6ef6ea5144e037",
+        "type": "mqtt out",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "topic": "device/1/sub",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "fe81706764017ce0",
+        "x": 650,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "800344048f7952e2",
+        "type": "mqtt in",
+        "z": "2b535346fadd97c6",
+        "name": "",
+        "topic": "device/1/pub",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "fe81706764017ce0",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 810,
+        "y": 280,
+        "wires": [
+            [
+                "ab3005336fa8aee4"
+            ]
+        ]
+    },
+    {
+        "id": "fe81706764017ce0",
+        "type": "mqtt-broker",
+        "name": "MQTT_Broker",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "demo_client",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "320195f62a5f654e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus-rtu": "1.1.30"
+        }
+    }
+]
